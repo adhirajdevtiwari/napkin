@@ -1,7 +1,8 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+// GitHub Pages serves this repository under /napkin/.
 export default defineConfig({
+  base: process.env.GITHUB_ACTIONS === 'true' ? '/napkin/' : '/',
   plugins: [react()],
 })
